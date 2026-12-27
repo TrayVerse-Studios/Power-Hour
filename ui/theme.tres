@@ -1,0 +1,121 @@
+[gd_resource type="Theme" format=3 uid="uid://ct8at18e8gsyi"]
+
+[ext_resource type="FontFile" uid="uid://c0b1617jj7rrv" path="res://assets/fonts/Rueck.ttf" id="1_font"]
+
+[sub_resource type="StyleBoxFlat" id="disabled"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.122, 0.416, 0.647, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="nofocus"]
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078, 0.282, 0.439, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.122, 0.416, 0.647, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078, 0.282, 0.439, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="grey_hover"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.663, 0.663, 0.663, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="grey"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.502, 0.502, 0.502, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="FontVariation" id="italic"]
+base_font = ExtResource("1_font")
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="entry"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.204, 0.212, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.337, 0.357, 0.369, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 24
+BigButton/base_type = &"Button"
+BigButton/font_sizes/font_size = 50
+BigLabel/base_type = &"Label"
+BigLabel/font_sizes/font_size = 50
+BiggerLabel/base_type = &"Label"
+BiggerLabel/font_sizes/font_size = 75
+Button/colors/font_color = Color(0.863, 0.894, 0.933, 1)
+Button/colors/font_disabled_color = Color(0.6, 0.6, 0.6, 1)
+Button/colors/font_focus_color = Color(0.863, 0.894, 0.933, 1)
+Button/colors/font_hover_color = Color(0.863, 0.894, 0.933, 1)
+Button/colors/font_hover_pressed_color = Color(0.863, 0.894, 0.933, 1)
+Button/colors/font_pressed_color = Color(0.863, 0.894, 0.933, 1)
+Button/styles/disabled = SubResource("disabled")
+Button/styles/focus = SubResource("nofocus")
+Button/styles/hover = SubResource("hover")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+GreyButton/base_type = &"Button"
+GreyButton/styles/hover = SubResource("grey_hover")
+GreyButton/styles/normal = SubResource("grey")
+GreyButton/styles/pressed = SubResource("grey_hover")
+ItalicLabel/base_type = &"Label"
+ItalicLabel/fonts/font = SubResource("italic")
+Label/colors/font_color = Color(0.863, 0.894, 0.933, 1)
+LineEdit/colors/font_color = Color(0.863, 0.894, 0.933, 1)
+LineEdit/styles/normal = SubResource("entry")
