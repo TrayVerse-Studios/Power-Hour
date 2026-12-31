@@ -50,6 +50,19 @@ var fame: int = 0
 ## Player's morality (-100 to 100)
 var morality: int = 0
 
+## Player's level (1 to 50)
+var level: int = 1
+
+## Player's XP
+var xp: int = 0
+
+## Levels
+var max_xp: int = 100
+
+## Player's skill points
+## Used to unlock abilities
+var skill_points: int = 0
+
 
 ## _init is Python's __init__; it runs on Player.new(...).
 func _init(fname: String, lname: String, player_gender: Gender,
@@ -72,3 +85,15 @@ func fix_fame() -> void:
 
 func fix_morality() -> void:
 	morality = clampi(morality, -100, 100)
+
+func set_level() -> void:
+	if xp == max_xp:
+		xp = 0
+		level += 1
+		skill_points += 3
+		max_xp *= 1.25
+
+func _process(delta: float) -> void:
+	fix_fame()
+	fix_morality()
+	set_level()

@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=3 uid="uid://dak0eo8pyjm7b"]
+
+[ext_resource type="Theme" path="res://ui/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://game/calendar.gd" id="1_cal"]
+
+[node name="Calendar" type="Window"]
+title = "Calendar"
+size = Vector2i(1500, 960)
+visible = false
+transient = true
+exclusive = true
+unresizable = true
+theme = ExtResource("1_theme")
+script = ExtResource("1_cal")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+theme_override_constants/separation = 12
+
+[node name="MonthLabel" type="Label" parent="Margin/Layout"]
+unique_name_in_owner = true
+theme_type_variation = &"BigLabel"
+text = "September 2026"
+horizontal_alignment = 1
+
+[node name="DayGrid" type="GridContainer" parent="Margin/Layout"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 7
+
+[node name="Nav" type="HBoxContainer" parent="Margin/Layout"]
+
+[node name="PreviousButton" type="Button" parent="Margin/Layout/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+theme_type_variation = &"BigButton"
+text = "<"
+
+[node name="LeftSpacer" type="Control" parent="Margin/Layout/Nav"]
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="Margin/Layout/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+text = "Close"
+
+[node name="RightSpacer" type="Control" parent="Margin/Layout/Nav"]
+size_flags_horizontal = 3
+
+[node name="NextButton" type="Button" parent="Margin/Layout/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+theme_type_variation = &"BigButton"
+text = ">"
+
+[node name="PopoverLayer" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="EventsPanel" type="PanelContainer" parent="PopoverLayer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(420, 0)
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 460.0
+offset_bottom = 100.0
+
+[node name="EventsList" type="VBoxContainer" parent="PopoverLayer/EventsPanel"]
+unique_name_in_owner = true
+theme_override_constants/separation = 6

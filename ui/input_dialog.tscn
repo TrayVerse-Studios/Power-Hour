@@ -22,39 +22,41 @@ color = Color(0.141, 0.141, 0.141, 1)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = 12.0
-offset_right = -20.0
-offset_bottom = -10.0
-theme_override_constants/separation = 10
+offset_left = 25.0
+offset_top = 25.0
+offset_right = -25.0
+offset_bottom = -30.0
+theme_override_constants/separation = 30
 
 [node name="Prompt" type="Label" parent="Rows"]
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 16
+size_flags_vertical = 3
+theme_type_variation = &"BigLabel"
 text = "Enter value:"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Entry" type="LineEdit" parent="Rows"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(450, 0)
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 36
+alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="Rows"]
 alignment = 1
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="OkButton" type="Button" parent="Rows/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(90, 0)
-theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(140, 0)
 text = "Submit"
 
 [node name="CancelButton" type="Button" parent="Rows/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(140, 0)
 theme_type_variation = &"GreyButton"
-theme_override_font_sizes/font_size = 16
 text = "Close"
 
 [node name="ErrorBox" type="AcceptDialog" parent="."]

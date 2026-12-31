@@ -46,3 +46,6 @@ func start_game() -> void:
 
 func go_to_main_menu() -> void:
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+func blank() -> void:
+	pass

@@ -4,9 +4,29 @@ extends Node
 
 ## Signals let this node announce a change without knowing who is listening.
 signal clock_changed(time_text: String)
-signal day_changed(day_name: String, day_count: int)
+signal day_changed(day_name: String, day_count: int, date: int, month_name: String, year: int)
+
+const GameDate := preload("res://game/game_date.gd")
 
 const DAYS: Array[String] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+const DEBUG_SPEED: float = 1844674407370955161
+
+## [Month, Amount of days]
+const MONTHS := [
+	["January", 31],
+	["February", 28],
+	["March", 31],
+	["April", 30],
+	["May", 31],
+	["June", 30],
+	["July", 31],
+	["August", 31],
+	["September", 30],
+	["October", 31],
+	["November", 30],
+	["December", 31]
+]
 
 enum Format { HOUR_12, HOUR_24 }
 
@@ -17,22 +37,33 @@ var day_count := 1
 var hour := 6
 var minute := 0
 
+## Month (9=Sept, 3=Mar, etc.)
+var month_count := 9
+
+## Date (7th, 12th, 1st, etc.)
+var date := 7
+
+var year := 2026
+
 ## A "getter": worked out from day_count each time it is read.
 var day: String:
 	get:
 		return DAYS[(day_count - 1) % DAYS.size()]
 
+var month: String:
+	get:
+		return MONTHS[month_count - 1][0]
+
 # A Timer node replaces tkinter's self.after(1000, ...).
 @onready var timer: Timer = $Timer
-
 
 func _ready() -> void:
 	timer.timeout.connect(advance_minute)
 
 
-func time_format() -> String:
+func time_format(formatted: bool = true) -> String:
 	# %02d means "a whole number, padded with zeros to 2 digits".
-	if format == Format.HOUR_24:
+	if format == Format.HOUR_24 or not formatted:
 		return "%02d:%02d" % [hour, minute]
 	var hours := hour % 12
 	if hours == 0:
@@ -48,13 +79,28 @@ func start_new() -> void:
 	minute = 0
 	tick_day()
 	tick_clock()
-	timer.start()
+	timer.start(1 / DEBUG_SPEED)
+
+
+func advance_year() -> void:
+	month_count %= 12
+	year += 1
+
+
+func advance_month() -> void:
+	month_count += 1
+	date = 1
+	if month_count > 12:
+		advance_year()
 
 
 func advance_day() -> void:
 	day_count += 1
+	date += 1
 	hour %= 24
 	minute = 0
+	if date > GameDate.days_in_month(year, month_count):
+		advance_month()
 	tick_day()
 
 
@@ -77,7 +123,7 @@ func tick_clock() -> void:
 
 
 func tick_day() -> void:
-	day_changed.emit(day, day_count)
+	day_changed.emit(day, day_count, date, month, year)
 
 func paused() -> bool:
 	return timer.paused
@@ -96,7 +142,7 @@ func set_clock(minutes: int, hours: int) -> void:
 	minute = minutes
 	hour = hours
 	tick_clock()
-	timer.start()
+	timer.start(1 / DEBUG_SPEED)
 
 
 ## Skips time forward. Overflow carries into hours and days.

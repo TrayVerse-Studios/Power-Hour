@@ -3,6 +3,7 @@
 [ext_resource type="Theme" path="res://ui/theme.tres" id="0_theme"]
 [ext_resource type="Script" path="res://game/game.gd" id="1_game"]
 [ext_resource type="Script" path="res://game/time_manager.gd" id="2_time"]
+[ext_resource type="Script" path="res://game/calendar.gd" id="3_cal"]
 
 [node name="Game" type="Control" unique_id=70892980]
 layout_mode = 3
@@ -17,6 +18,10 @@ script = ExtResource("1_game")
 [node name="TimeManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("2_time")
+
+[node name="Calendar" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_cal")
 
 [node name="Timer" type="Timer" parent="TimeManager"]
 
@@ -37,22 +42,22 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.5
-anchor_top = 0.15
+anchor_top = 0.1
 anchor_right = 0.5
-anchor_bottom = 0.15
+anchor_bottom = 0.1
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"BigLabel"
-text = "Monday"
+text = "Monday, 7th September 2026"
 horizontal_alignment = 1
 
 [node name="ClockLabel" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.5
-anchor_top = 0.25
+anchor_top = 0.15
 anchor_right = 0.5
-anchor_bottom = 0.25
+anchor_bottom = 0.15
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"BigLabel"
@@ -71,3 +76,29 @@ grow_vertical = 2
 custom_minimum_size = Vector2(140, 0)
 theme_type_variation = &"BigButton"
 text = "Advance"
+
+[node name="CalendarButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.94
+anchor_top = 0.05
+anchor_right = 0.94
+anchor_bottom = 0.05
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(140, 0)
+theme_type_variation = &"BigButton"
+text = "Calendar"
+
+[node name="TimetableButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.94
+anchor_top = 0.14
+anchor_right = 0.94
+anchor_bottom = 0.14
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(140, 0)
+theme_type_variation = &"BigButton"
+text = "Timetable"

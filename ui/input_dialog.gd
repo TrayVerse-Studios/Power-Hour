@@ -21,13 +21,32 @@ var _banned: Variant = ""
 @onready var ok_button: Button = %OkButton
 @onready var cancel_button: Button = %CancelButton
 @onready var error_box: AcceptDialog = %ErrorBox
+@onready var y_shortcut := Shortcut.new()
+@onready var n_shortcut := Shortcut.new()
+@onready var enter_shortcut := Shortcut.new()
+@onready var back_shortcut := Shortcut.new()
+@onready var y := InputEventKey.new()
+@onready var n := InputEventKey.new()
+@onready var enter1 := InputEventKey.new()
+@onready var enter2 := InputEventKey.new()
+@onready var back := InputEventKey.new()
 
 
 func _ready() -> void:
 	ok_button.pressed.connect(_on_submit)
 	cancel_button.pressed.connect(_on_cancel)
-	close_requested.connect(_on_cancel)
+	close_requested.connect(App.blank)
 	entry.text_submitted.connect(_on_enter)  # the Enter key
+	y.keycode = KEY_Y
+	n.keycode = KEY_N
+	enter1.keycode = KEY_ENTER
+	enter2.keycode = KEY_KP_ENTER
+	back.keycode = KEY_BACKSPACE
+
+	y_shortcut.events = [y]
+	n_shortcut.events = [n]
+	enter_shortcut.events = [enter1, enter2]
+	back_shortcut.events = [back]
 
 
 ## banned is a String of characters, or an Array of words.
@@ -38,8 +57,16 @@ func ask(text: String = "Enter value:", type: Type = Type.YES_NO, banned: Varian
 	_banned = banned
 	title = window_title
 	prompt.text = text
-	ok_button.text = ok_text
-	cancel_button.text = cancel_text
+	if _type == Type.YES_NO:
+		ok_button.text = "%s (Y)" % ok_text
+		ok_button.shortcut = y_shortcut
+		cancel_button.text = "%s (N)" % cancel_text
+		cancel_button.shortcut = n_shortcut
+	else:
+		ok_button.text = "%s (Enter)" % ok_text
+		ok_button.shortcut = enter_shortcut
+		cancel_button.text = "%s (Backspace)" % cancel_text
+		cancel_button.shortcut = back_shortcut
 	cancel_button.visible = type == Type.YES_NO
 
 	popup_centered()
